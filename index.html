@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 · 자기소개</title>
+
+  <!--
+    ============================================================
+    여기에 본인 정보를 입력하세요
+    아래 HTML 안의 샘플 텍스트(이름, 소속, 업무, 연락처, 이메일,
+    한 줄 소개)를 본인 정보로 교체하면 됩니다.
+    색상 테마는 :root 의 CSS 변수에서 바꿀 수 있습니다.
+    ============================================================
+  -->
+
+  <style>
+    :root {
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --accent-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #eef2ff 0%, var(--bg) 45%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 880px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== 헤더 (히어로) ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .avatar {
+      flex-shrink: 0;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.6);
+    }
+    .avatar svg { width: 100%; height: 100%; display: block; }
+
+    .hero-text h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-text .role {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent-soft);
+    }
+    .hero-text .tagline {
+      margin-top: 16px;
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.92);
+      padding-left: 14px;
+      border-left: 3px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* ===== 본문 ===== */
+    .body {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .about p {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(2px);
+    }
+    .contact-item .ic {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 10px;
+    }
+    .contact-item .label { font-size: 12px; color: var(--text-muted); }
+    .contact-item .value { font-size: 15px; font-weight: 600; }
+
+    /* ===== 푸터 ===== */
+    .footer {
+      padding: 20px 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ===== 토스트 ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== 반응형 ===== */
+    @media (max-width: 720px) {
+      .hero { flex-direction: column; text-align: center; padding: 40px 24px; gap: 20px; }
+      .hero-text .tagline { border-left: none; padding-left: 0; border-top: 2px solid rgba(255,255,255,0.4); padding-top: 12px; }
+      .body { grid-template-columns: 1fr; gap: 28px; padding: 28px 24px; }
+      .footer { padding: 18px 24px; }
+      .hero-text h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- ===== 히어로 ===== -->
+    <header class="hero">
+      <div class="avatar" aria-label="프로필 사진">
+        <!-- 내장 SVG 아바타 (외부 이미지 없이 항상 표시됩니다) -->
+        <svg viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="기본 프로필 일러스트">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dbeafe"/>
+              <stop offset="1" stop-color="#bfdbfe"/>
+            </linearGradient>
+          </defs>
+          <rect width="132" height="132" fill="url(#bg)"/>
+          <circle cx="66" cy="52" r="26" fill="#2563eb"/>
+          <path d="M22 126c0-24 19.7-40 44-40s44 16 44 40z" fill="#1e40af"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h1>홍길동</h1>
+        <div class="role">정보화담당관 · 주무관</div>
+        <div class="tagline">데이터로 더 나은 시정을 만드는 사람</div>
+      </div>
+    </header>
+
+    <!-- ===== 본문 ===== -->
+    <div class="body">
+      <section class="about">
+        <h2 class="section-title">업무 소개</h2>
+        <p>
+          시정 데이터를 수집·분석하여 정책 결정에 필요한 인사이트를 제공합니다.
+          또한 부서 내 정보시스템의 안정적인 운영과 개선을 담당하며,
+          데이터 기반의 효율적인 행정 업무 환경을 만들어 가고 있습니다.
+        </p>
+      </section>
+
+      <section class="contact">
+        <h2 class="section-title">연락처</h2>
+        <ul class="contact-list">
+          <li>
+            <a class="contact-item" href="tel:010-1234-5678">
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>
+                <span class="label">전화 · 내선 1234</span><br>
+                <span class="value">010-1234-5678</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-item" id="emailItem" href="mailto:gildong.hong@example.go.kr" data-email="gildong.hong@example.go.kr">
+              <span class="ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </span>
+              <span>
+                <span class="label">이메일 (클릭하면 복사)</span><br>
+                <span class="value">gildong.hong@example.go.kr</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="footer">
+      © 2026 홍길동 · 자기소개 페이지
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">이메일 주소가 복사되었습니다 ✓</div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var emailItem = document.getElementById('emailItem');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 1800);
+      }
+
+      // 이메일 클릭 시: 클립보드 복사 + 토스트 안내 (기본 mailto 동작은 막음)
+      emailItem.addEventListener('click', function (e) {
+        e.preventDefault();
+        var email = emailItem.getAttribute('data-email');
+
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(
+            function () { showToast('이메일 주소가 복사되었습니다 ✓'); },
+            function () { fallbackCopy(); showToast('이메일 주소가 복사되었습니다 ✓'); }
+          );
+        } else {
+          fallbackCopy();
+          showToast('이메일 주소가 복사되었습니다 ✓');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
